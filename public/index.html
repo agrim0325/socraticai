@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Socratic Tutor</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Tutor workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">LLM conversation + ML knowledge tracing</p>
+            <h1>AI Socratic Tutor with a Knowledge Tracing Model</h1>
+          </div>
+          <div class="status-pill" id="modeStatus">Offline-ready</div>
+        </header>
+
+        <section class="architecture-strip" aria-label="System architecture">
+          <div>
+            <span>LLM layer</span>
+            <strong>Socratic questioning</strong>
+          </div>
+          <div>
+            <span>ML component</span>
+            <strong>BKT-style knowledge tracing</strong>
+          </div>
+          <div>
+            <span>Adaptive policy</span>
+            <strong>Questions follow model predictions</strong>
+          </div>
+        </section>
+
+        <section class="setup-panel" aria-label="Learning setup">
+          <label>
+            Subject
+            <input id="subject" value="Algebra" autocomplete="off">
+          </label>
+          <label>
+            Level
+            <select id="level">
+              <option>Middle school</option>
+              <option selected>High school</option>
+              <option>College</option>
+              <option>Beginner adult</option>
+            </select>
+          </label>
+          <label class="goal-field">
+            Goal
+            <input id="goal" value="Understand quadratic equations without memorizing blindly" autocomplete="off">
+          </label>
+        </section>
+
+        <section class="learning-grid">
+          <article class="chat-panel" aria-label="Tutor chat">
+            <div class="messages" id="messages"></div>
+            <form class="composer" id="chatForm">
+              <input id="studentInput" placeholder="Type your answer, confusion, or problem..." autocomplete="off">
+              <button type="submit">Send</button>
+            </form>
+          </article>
+
+          <aside class="insight-panel" aria-label="Tutor insights">
+            <div class="mastery">
+              <span>Mastery</span>
+              <strong id="masteryValue">20%</strong>
+              <div class="meter">
+                <div id="masteryBar"></div>
+              </div>
+            </div>
+
+            <div class="insight-block">
+              <span>Current gap</span>
+              <p id="gapText">Waiting for your first response.</p>
+            </div>
+
+            <div class="insight-block">
+              <span>Teaching move</span>
+              <p id="strategyText">Ask for reasoning before giving hints.</p>
+            </div>
+
+            <div class="insight-block">
+              <span>Knowledge tracing model</span>
+              <p id="modelText">Student model waiting for evidence.</p>
+            </div>
+
+            <div class="quick-start">
+              <button data-prompt="I do not understand why factoring helps solve quadratics.">Quadratics</button>
+              <button data-prompt="I keep mixing up force and acceleration in Newton's laws.">Physics</button>
+              <button data-prompt="I need help understanding recursion in programming.">Coding</button>
+            </div>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
